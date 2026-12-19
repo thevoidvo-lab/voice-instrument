@@ -304,8 +304,12 @@ pluginDefs.forEach { def ->
             }
         }
 
-        val assets = File(dir, "assets")
-        if (assets.isDirectory) from(assets) { into("assets") }
+        // `assets/` is filled by buildNativeLibs at execution time, so wire the whole
+        // directory lazily instead of checking at configuration time.
+        if (File(dir, "native").isDirectory) {
+            val assets = File(dir, "assets")
+            from(assets) { into("assets") }
+        }
 
         archiveFileName.set("$id@$version.zip")
         destinationDirectory.set(layout.buildDirectory.dir("dist"))
