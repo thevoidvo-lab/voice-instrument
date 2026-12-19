@@ -5,10 +5,11 @@ package app.voidvo.voiceinstrument
 import android.app.Application
 import android.content.Context
 import android.media.AudioManager
+import de.robv.android.xposed.XC_MethodHook
+import de.robv.android.xposed.XposedBridge
 import app.valenced.plugins.PluginScope
 import app.valenced.plugins.plugin
 import app.valenced.xposed.api.registerNativeMethod
-import org.json.JSONArray
 import org.json.JSONObject
 
 /*
@@ -94,10 +95,10 @@ val voiceInstrument = plugin {
         }
 
         // Discord puts the phone in "communication" mode for the length of a call.
-        hooks += de.robv.android.xposed.XposedBridge.hookAllMethods(
+        hooks += XposedBridge.hookAllMethods(
             AudioManager::class.java,
             "setMode",
-            object : de.robv.android.xposed.XC_MethodHook() {
+            object : XC_MethodHook() {
                 override fun afterHookedMethod(param: XC_MethodHook.MethodHookParam) {
                     val mode = param.args.getOrNull(0) as? Int ?: return
                     val now = mode == AudioManager.MODE_IN_COMMUNICATION || mode == AudioManager.MODE_IN_CALL
@@ -167,7 +168,7 @@ val voiceInstrument = plugin {
     }
 
     stop {
-        hooks.forEach { runCatching { (it as de.robv.android.xposed.XC_MethodHook.Unhook?).unhook() } }
+        hooks.forEach { runCatching { (it as? XC_MethodHook.Unhook)?.unhook() } }
         hooks.clear()
         Engine.stop()
         Monitor.setOn(appCtx ?: return@stop, false)
