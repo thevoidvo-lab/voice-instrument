@@ -1,0 +1,14 @@
+[versions]
+agp = "9.1.1"
+kotlin = "2.4.10"
+compileSdk = "36"
+minSdk = "24"
+targetSdk = "36"
+javaVersion = "25"
+
+[libraries]
+xposed-api = { module = "de.robv.android.xposed:api", version = "82" }
+
+[plugins]
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
