@@ -1,7 +1,6 @@
 package app.valenced.plugins
 
 import app.valenced.Logger
-import app.valenced.core.Version
 import java.io.File
 
 /**

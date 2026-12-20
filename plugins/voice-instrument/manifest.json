@@ -5,7 +5,7 @@
 	"description": "Play piano, guitar or drums into a voice call. Everyone in the call hears you play, shaped to sound like it's played in a real room — distance, room and microphone amount are adjustable.",
 	"author": "thevoidvo",
 	"icon": "MusicIcon",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"dependencies": {
 		"valenced.api": { "version": ">=1 <2" },
 		"discord": { "version": "*" }
